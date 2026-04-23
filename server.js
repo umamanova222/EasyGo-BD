@@ -280,8 +280,65 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// Handle server errors
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(` Port ${PORT} is already in use!`);
+    console.log('Attempting to kill existing process and restart...');
+    
+    // Try to kill process on that port and retry
+    const { exec } = require('child_process');
+    if (process.platform === 'win32') {
+      exec(`netstat -ano | findstr :${PORT}`, (error, stdout, stderr) => {
+        if (stdout) {
+          const lines = stdout.trim().split('\n');
+          if (lines.length > 0) {
+            const parts = lines[0].trim().split(/\s+/);
+            const pid = parts[parts.length - 1];
+            if (pid) {
+              exec(`taskkill /PID ${pid} /F`, (err) => {
+                console.log(`✓ Killed process ${pid}, restarting server...`);
+                setTimeout(() => {
+                  server.listen(PORT);
+                }, 1000);
+              });
+            }
+          }
+        }
+      });
+    } else {
+      // For Linux/Mac
+      exec(`lsof -ti:${PORT} | xargs kill -9`, () => {
+        console.log('✓ Killed existing process, restarting server...');
+        setTimeout(() => {
+          server.listen(PORT);
+        }, 1000);
+      });
+    }
+  } else {
+    throw err;
+  }
+});
+
 server.listen(PORT, () => {
   console.log(`✓ Server running on http://localhost:${PORT}`);
   console.log(`✓ API endpoints available at http://localhost:${PORT}/api`);
   console.log(`✓ Frontend available at http://localhost:${PORT}`);
+});
+
+// Graceful shutdown
+process.on('SIGINT', () => {
+  console.log('\n✓ Shutting down gracefully...');
+  server.close(() => {
+    console.log('✓ Server closed');
+    process.exit(0);
+  });
+});
+
+process.on('SIGTERM', () => {
+  console.log('\n✓ Shutting down gracefully...');
+  server.close(() => {
+    console.log('✓ Server closed');
+    process.exit(0);
+  });
 });

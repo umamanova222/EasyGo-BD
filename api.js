@@ -458,6 +458,7 @@ async function getAllAdminRequests(res) {
 }
 
 // Update admin request status
+
 async function updateAdminRequestStatus(requestId, status, response, res) {
   db.run(
     `UPDATE admin_requests SET status = ?, response = ? WHERE id = ?`,

@@ -307,7 +307,7 @@ function initializeSeats() {
     `;
   }
 
-  // Create seat grid (7 rows × 4 columns with aisle)
+  // Create (7 rows × 4 columns with aisle)
   // Format: [A1][A2] AISLE [A3][A4]
   container.innerHTML = '';
   

@@ -1,12 +1,10 @@
 import sqlite3
 
-# SQLite ডাটাবেসে কানেক্ট করা (যদি word.db না থাকে, এটি নতুন ডাটাবেস তৈরি করবে)
-conn = sqlite3.connect('word.db')  # word.db ফাইলের নাম
+conn = sqlite3.connect('word.db')  
 
-# কিউরিতে কানেক্ট করা
 cursor = conn.cursor()
 
-# Users টেবিল তৈরি করা
+# Users table
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -16,7 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
 )
 ''')
 
-# Routes টেবিল তৈরি করা
+# Routes making
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS routes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,7 +25,7 @@ CREATE TABLE IF NOT EXISTS routes (
 )
 ''')
 
-# Seats টেবিল তৈরি করা
+# Seats table   
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS seats (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -38,7 +36,7 @@ CREATE TABLE IF NOT EXISTS seats (
 )
 ''')
 
-# Bookings টেবিল তৈরি করা
+# Bookings table
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -52,7 +50,7 @@ CREATE TABLE IF NOT EXISTS bookings (
 )
 ''')
 
-# Contact Messages টেবিল তৈরি করা
+# Contact Messages 
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS contact_messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -63,10 +61,10 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 )
 ''')
 
-# পরিবর্তন সংরক্ষণ করা
+
 conn.commit()
 
-# কানেকশন বন্ধ করা
+
 conn.close()
 
 print("Database and tables created successfully!")

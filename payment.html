@@ -189,7 +189,7 @@
     <div class="payment-container">
         <h2>💳 Payment Gateway</h2>
 
-        <!-- Booking Summary -->
+<!-- Booking Summary -->
         <div class="booking-summary">
             <div class="summary-item">
                 <label>Route:</label>
@@ -201,12 +201,12 @@
             </div>
             <div class="summary-item">
                 <label>Price per Seat:</label>
-                <span id="summary-price">Rs. -</span>
+                <span id="summary-price">BDT. -</span>
             </div>
             <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0;">
             <div class="summary-item" style="font-size: 18px;">
                 <label>Total Amount:</label>
-                <span id="summary-total" style="font-weight: bold;">Rs. 0</span>
+                <span id="summary-total" style="font-weight: bold;">BDT. 0</span>
             </div>
         </div>
 
@@ -297,10 +297,10 @@
             // Display booking summary
             document.getElementById('summary-route').textContent = `${route.from_city} → ${route.to_city}`;
             document.getElementById('summary-seats').textContent = seats.join(', ');
-            document.getElementById('summary-price').textContent = `Rs. ${route.price}`;
+            document.getElementById('summary-price').textContent = `BDT. ${route.price}`;
             
             const totalAmount = seats.length * route.price;
-            document.getElementById('summary-total').textContent = `Rs. ${totalAmount}`;
+            document.getElementById('summary-total').textContent = `BDT. ${totalAmount}`;
             document.getElementById('total-display').textContent = totalAmount;
         }
 

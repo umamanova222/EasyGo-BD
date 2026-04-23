@@ -220,13 +220,12 @@
         </div>
 
         <div class="receipt-content">
-            <!-- Booking ID -->
+<!-- Booking ID -->
             <div class="booking-id">
                 <label>Booking ID:</label>
                 <div class="id-value" id="booking-id-display">BKG-000000</div>
             </div>
-
-            <!-- Route Details -->
+<!-- Route Details -->
             <div class="receipt-section">
                 <h3>🚌 Route Information</h3>
                 <div class="receipt-item">
@@ -247,7 +246,7 @@
                 </div>
             </div>
 
-            <!-- Seat Details -->
+<!-- Seat Details -->
             <div class="receipt-section">
                 <h3>🪑 Seat Details</h3>
                 <div class="receipt-item">
@@ -260,17 +259,17 @@
                 </div>
                 <div class="receipt-item">
                     <label>Price per Seat:</label>
-                    <span id="price-per-seat">Rs. -</span>
+                    <span id="price-per-seat">BDT. -</span>
                 </div>
             </div>
 
-            <!-- Payment Summary -->
+<!-- Payment Summary -->
             <div class="receipt-section">
                 <h3>💳 Payment Summary</h3>
                 <div class="receipt-separator"></div>
                 <div class="receipt-total">
                     <span>TOTAL AMOUNT:</span>
-                    <span id="total-amount">Rs. 0</span>
+                    <span id="total-amount">BDT. 0</span>
                 </div>
                 <div class="receipt-item">
                     <label>Payment Status:</label>
@@ -278,18 +277,18 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
+<!-- Action Buttons -->
             <div class="action-buttons">
                 <button class="btn-receipt btn-download" onclick="printReceipt()">🖨️ Print Receipt</button>
                 <button class="btn-receipt btn-home" onclick="window.location.href='homepage.html'">🏠 Back Home</button>
             </div>
 
-            <!-- Important Terms -->
+<!-- Important Terms -->
             <div class="terms">
                 <strong>⚠️ Important:</strong> Please carry your valid ID and arrive 30 minutes before departure. Booking confirmation has been sent to your registered email.
             </div>
 
-            <!-- Footer -->
+<!-- Footer -->
             <div class="receipt-footer">
                 <p>Thank you for booking with EasyGo BD!</p>
                 <p>For support, contact: support@easygobd.com | Phone: +880-X-XXXX-XXXX</p>
@@ -320,8 +319,8 @@
             document.getElementById('bus-name').textContent = booking.bus_name || 'EasyGo Bus';
             document.getElementById('selected-seats').textContent = booking.seats.join(', ');
             document.getElementById('total-seats').textContent = booking.seats.length;
-            document.getElementById('price-per-seat').textContent = 'Rs. ' + (booking.total_price / booking.seats.length);
-            document.getElementById('total-amount').textContent = 'Rs. ' + booking.total_price;
+            document.getElementById('price-per-seat').textContent = 'BDT. ' + (booking.total_price / booking.seats.length);
+            document.getElementById('total-amount').textContent = 'BDT. ' + booking.total_price;
             
             // Display timestamp
             const date = new Date();
@@ -333,7 +332,6 @@
             window.print();
         }
 
-        // Load booking confirmation when page loads
         window.addEventListener('load', loadBookingConfirmation);
     </script>
 </body>
