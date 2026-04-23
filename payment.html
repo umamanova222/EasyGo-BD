@@ -189,7 +189,7 @@
     <div class="payment-container">
         <h2>💳 Payment Gateway</h2>
 
-        <!-- Booking Summary -->
+<!-- Booking Summary -->
         <div class="booking-summary">
             <div class="summary-item">
                 <label>Route:</label>
@@ -201,16 +201,16 @@
             </div>
             <div class="summary-item">
                 <label>Price per Seat:</label>
-                <span id="summary-price">Rs. -</span>
+                <span id="summary-price">BDT. -</span>
             </div>
             <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0;">
             <div class="summary-item" style="font-size: 18px;">
                 <label>Total Amount:</label>
-                <span id="summary-total" style="font-weight: bold;">Rs. 0</span>
+                <span id="summary-total" style="font-weight: bold;">BDT. 0</span>
             </div>
         </div>
 
-        <!-- Payment Method Selection -->
+<!-- Payment Method Selection -->
         <div class="payment-method">
             <h3>Select Payment Method:</h3>
             <div class="payment-options">
@@ -229,7 +229,7 @@
             </div>
         </div>
 
-        <!-- Card Payment Form -->
+<!-- Card Payment Form -->
         <div id="card-payment" class="card-form">
             <div class="form-group">
                 <label>Cardholder Name:</label>
@@ -251,7 +251,7 @@
             </div>
         </div>
 
-        <!-- Mobile Payment Form -->
+<!-- Mobile Payment Form -->
         <div id="mobile-payment" style="display:none;" class="card-form">
             <div class="form-group">
                 <label>Phone Number:</label>
@@ -263,18 +263,18 @@
             </div>
         </div>
 
-        <!-- Total Amount Display -->
+<!-- Total Amount Display -->
         <div class="total-amount">
             Amount: ৳<span id="total-display">0</span>
         </div>
 
-        <!-- Action Buttons -->
+<!-- Action Buttons -->
         <div class="button-group">
             <button class="btn-pay" onclick="processPayment()">✓ Confirm Payment</button>
             <button class="btn-cancel" onclick="window.location.href='seat.html'">✕ Cancel</button>
         </div>
 
-        <!-- Security Info -->
+<!-- Security Info -->
         <div class="security-info">
             🔒 Your payment is secure and encrypted. We never store card details.
         </div>
@@ -297,10 +297,10 @@
             // Display booking summary
             document.getElementById('summary-route').textContent = `${route.from_city} → ${route.to_city}`;
             document.getElementById('summary-seats').textContent = seats.join(', ');
-            document.getElementById('summary-price').textContent = `Rs. ${route.price}`;
+            document.getElementById('summary-price').textContent = `BDT. ${route.price}`;
             
             const totalAmount = seats.length * route.price;
-            document.getElementById('summary-total').textContent = `Rs. ${totalAmount}`;
+            document.getElementById('summary-total').textContent = `BDT. ${totalAmount}`;
             document.getElementById('total-display').textContent = totalAmount;
         }
 
@@ -343,17 +343,17 @@
                 }
             }
 
-            // Show processing
+            
             alert('Processing payment... Please wait');
             
-            // Simulate payment processing
+            
             setTimeout(() => {
-                // Call the booking creation function
+                
                 createBooking();
             }, 1500);
         }
 
-        // Initialize when page loads
+        
         window.addEventListener('load', initializePayment);
     </script>
 </body>

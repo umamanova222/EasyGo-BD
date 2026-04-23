@@ -32,6 +32,7 @@ body {
     text-decoration: none;
 }
 /* Navbar related style */
+
 .navbar {
     display: flex;
     justify-content: center; 
@@ -79,6 +80,7 @@ body {
     transition: 0.3s ease;
 }
 /* Bus animation related style */
+
 .login-intro {
     position: relative;
     width: 100%;
@@ -116,6 +118,7 @@ body {
 }
 
 /* Card related style */
+
 .feature-section {
     padding: 60px 20px;
     background: #7094c5;
@@ -268,6 +271,7 @@ body {
 }
 
 /* Admin Request Section Styling */
+
 .admin-request-section {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border-radius: 12px;
@@ -429,6 +433,7 @@ body {
 }
 
 /* Gender-based seat colors */
+
 .seat.male-booked {
     background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
     color: white;
@@ -451,6 +456,7 @@ body {
 }
 
 /* legend */
+
 .seat-legend {
     text-align: center;
     margin: 20px 0;
@@ -487,6 +493,7 @@ body {
 }
 
 /* login related style */
+
 .login-section {
     max-width: 400px;
     margin: 80px auto;
@@ -514,6 +521,7 @@ body {
 }
 
 /* Login choice buttons */
+
 .login-choice-buttons {
     display: flex;
     gap: 20px;
@@ -573,6 +581,7 @@ body {
 }
 
 /* contact related style */
+
 .contact-section {
     max-width: 600px;
     margin: 80px auto;
@@ -609,6 +618,7 @@ body {
 }
 
 /* Registration related style */
+
 .register-section {
     max-width: 420px;
     margin: 80px auto;
