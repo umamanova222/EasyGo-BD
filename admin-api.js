@@ -258,27 +258,6 @@ async function getAllBookings(res) {
   });
 }
 
-// Get All Users
-async function getAllUsers(res) {
-  db.all(`
-    SELECT u.id, u.name, u.email, u.created_at, COUNT(b.id) as bookingCount
-    FROM users u
-    LEFT JOIN bookings b ON u.id = b.user_id
-    WHERE u.role = ?
-    GROUP BY u.id
-    ORDER BY u.created_at DESC
-  `, ['user'], (err, users) => {
-    if (err) {
-      return sendJSON(res, 500, { success: false, message: 'Database error' });
-    }
-
-    sendJSON(res, 200, {
-      success: true,
-      users: users || []
-    });
-  });
-}
-
 // Helper to send JSON
 function sendJSON(res, statusCode, data) {
   res.writeHead(statusCode, { 'Content-Type': 'application/json' });
@@ -293,6 +272,5 @@ module.exports = {
   getAllRoutes,
   addRoute,
   deleteRoute,
-  getAllBookings,
-  getAllUsers
+  getAllBookings
 };

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>User Requests - EasyGo BD Admin</title>
+    <link rel="shortcut icon" href="image/EasyGo_Bd.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles/admin-shared.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">⚙️ ADMIN</div>
+            <ul class="admin-menu">
+                <li><a href="admin-dashboard.html" class="menu-link">📊 Dashboard</a></li>
+                <li><a href="admin-requests.html" class="menu-link active">📞 User Requests</a></li>
+                <li><a href="admin-buses.html" class="menu-link">🚌 Manage Buses</a></li>
+                <li><a href="admin-bookings.html" class="menu-link">📋 View Bookings</a></li>
+                <li><a href="admin-users.html" class="menu-link">👥 Manage Users</a></li>
+            </ul>
+            <div class="admin-logout">
+                <a onclick="adminLogout()">🚪 Logout</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>User Requests</h1>
+                <div class="admin-user-info">
+                    <div class="name" id="admin-name">Admin</div>
+                    <div class="role">Administrator</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="section-title">📞 Special Requests</h2>
+                        <p class="panel-description">Manage and respond to user special requests.</p>
+                    </div>
+                    <div class="requests-count" id="requests-count">0 Pending</div>
+                </div>
+
+                <div id="requests-container" class="requests-grid">
+                    <p class="center-text" style="padding: 60px 20px; grid-column: 1/-1;">Loading requests...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main-api.js"></script>
+    <script>
+        function checkAdminAuth() {
+            const adminToken = localStorage.getItem('admin_token');
+            const adminUser = localStorage.getItem('admin_user');
+            if (!adminToken || !adminUser) {
+                window.location.href = 'admin-login.html';
+                return false;
+            }
+            const user = JSON.parse(adminUser);
+            document.getElementById('admin-name').textContent = user.name || 'Admin';
+            return true;
+        }
+
+        async function loadUserRequests() {
+            try {
+                const response = await fetch('http://localhost:5000/api/admin/requests', {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const container = document.getElementById('requests-container');
+                    const countBadge = document.getElementById('requests-count');
+                    
+                    if (!data.requests || data.requests.length === 0) {
+                        container.innerHTML = '<div style="text-align: center; padding: 60px 20px; color: #a0aec0;"><p style="font-size: 16px; margin: 0;">✓ All caught up! No pending requests.</p></div>';
+                        countBadge.textContent = '0 Pending';
+                        return;
+                    }
+
+                    const pendingCount = data.requests.filter(r => r.status === 'pending').length;
+                    countBadge.textContent = `${pendingCount} Pending`;
+
+                    container.innerHTML = '';
+                    data.requests.forEach(request => {
+                        const card = document.createElement('div');
+                        card.className = `request-card ${request.status === 'resolved' ? 'resolved' : ''}`;
+                        const createdDate = new Date(request.created_at).toLocaleDateString();
+                        const statusBadge = request.status === 'pending' ? 'pending' : 'resolved';
+                        
+                        card.innerHTML = `
+                            <div class="request-header">
+                                <div class="request-user">
+                                    <div class="request-user-name">${request.user_name}</div>
+                                    <div class="request-user-email">📧 ${request.user_email}</div>
+                                </div>
+                                <span class="request-badge ${statusBadge}">${request.status}</span>
+                            </div>
+                            <div class="request-message">
+                                <strong>Request:</strong><br>
+                                ${request.request}
+                            </div>
+                            ${request.response ? `
+                                <div class="request-message" style="background: #e8f5e9; border-left: 4px solid #4caf50;">
+                                    <strong>✓ Admin Response:</strong><br>
+                                    ${request.response}
+                                </div>
+                            ` : ''}
+                            ${request.status === 'pending' ? `
+                                <div class="request-answer-section">
+                                    <div class="request-answer-label">📝 Your Response</div>
+                                    <textarea class="request-answer-input" id="response-${request.id}" placeholder="Type your response here..."></textarea>
+                                    <div class="request-footer">
+                                        <button class="btn-resolve" onclick="resolveRequest(${request.id}, ${request.user_id})">✓ Send Response</button>
+                                    </div>
+                                </div>
+                            ` : ''}
+                            <div class="request-meta">
+                                <span>📅 ${createdDate}</span>
+                                <span>User ID: ${request.user_id}</span>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading requests:', error);
+            }
+        }
+
+        async function resolveRequest(requestId, userId) {
+            const response = document.getElementById(`response-${requestId}`).value.trim();
+            if (!response) {
+                alert('Please enter a response');
+                return;
+            }
+            try {
+                const res = await fetch(`http://localhost:5000/api/admin/request/${requestId}/status`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'resolved', response: response })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Request resolved!');
+                    loadUserRequests();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function adminLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('admin_token');
+                localStorage.removeItem('admin_user');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            if (checkAdminAuth()) {
+                loadUserRequests();
+            }
+        });
+    </script>
+</body>
+</html>
